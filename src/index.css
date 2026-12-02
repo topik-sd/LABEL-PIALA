@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif-royal: 'Cinzel', 'Playfair Display', Georgia, serif;
+    --font-serif-classic: 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6FAF7;
+    color: #0F2419;
+  }
+}
+
+/* Custom subtle checkerboard / drafting surface for preview studio */
+.studio-canvas-bg {
+  background-color: #EEF5F0;
+  background-image:
+    radial-gradient(rgba(15, 74, 46, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Gold shimmer button gradient */
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 50%, #C99E1F 100%);
+  color: #1A1405;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #DFBE4B 0%, #C69310 50%, #D8AC2B 100%);
+}
+
+/* Print Engine Styling */
+.print-only-root {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+  }
+
+  .print-page-label {
+    width: 65mm;
+    height: 75mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-page-label:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-page-a4 {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: #ffffff;
+  }
+
+  .print-page-a4:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
